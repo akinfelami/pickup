@@ -23,7 +23,7 @@ const globalScreenOptions = {
 
 export default function App() {
 	return (
-		<NavigationContainer>
+		<NavigationContainer navigationInChildEnabled>
 			<TailwindProvider>
 				<Stack.Navigator
 					style={{ backgroundColor: 'white' }}
