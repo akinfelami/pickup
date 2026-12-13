@@ -4,7 +4,6 @@ module.exports = function (api) {
 		presets: ['babel-preset-expo'],
 		plugins: [
 			'tailwindcss-react-native/babel',
-			'react-native-reanimated/plugin',
 			'transform-inline-environment-variables',
 			'module:react-native-dotenv',
 		],

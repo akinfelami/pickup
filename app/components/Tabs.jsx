@@ -33,19 +33,22 @@ const renderTabBar = (props) => (
 			width: 100,
 			borderRadius: 10,
 		}}
-		renderLabel={({ route, color }) => (
-			<Text
-				style={{
-					color: 'grey',
-					fontWeight: '700',
-					fontSize: '16',
-				}}>
-				{route.title}
-			</Text>
-		)}
 		style={{ backgroundColor: null }}
 	/>
 );
+
+const commonOptions = {
+	label: ({ route }) => (
+		<Text
+			style={{
+				color: 'grey',
+				fontWeight: '700',
+				fontSize: 16,
+			}}>
+			{route.title}
+		</Text>
+	),
+};
 
 const Tabs = () => {
 	const [index, setIndex] = React.useState(0);
@@ -61,6 +64,7 @@ const Tabs = () => {
 	return (
 		<TabView
 			renderTabBar={renderTabBar}
+			commonOptions={commonOptions}
 			navigationState={{ index, routes }}
 			renderScene={renderScene}
 			onIndexChange={setIndex}
